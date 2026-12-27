@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jelajah Aljabar — Petualangan Dunia Aljabar</title>
+<style>
+:root{--ink:#18244a;--muted:#65708d;--blue:#4778f5;--blue2:#dce8ff;--yellow:#ffd66b;--mint:#bff2dc;--pink:#ffd7e5;--purple:#dcd2ff;--paper:#fffdf7;--line:#e4e8f3;--shadow:0 12px 30px #25376b15}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 5%,#e5f2ff 0,transparent 28%),radial-gradient(circle at 95% 15%,#fff0c6 0,transparent 24%),#f6f7ff;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:14px;font-weight:800;transition:.15s transform,.15s filter}button:hover{transform:translateY(-1px);filter:brightness(.98)}button:focus-visible,input:focus-visible{outline:3px solid #8caaff;outline-offset:3px}
+.wrap{max-width:1100px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:18px}.brand{display:flex;gap:10px;align-items:center;font-weight:950;letter-spacing:-.5px}.logo{width:46px;height:46px;display:grid;place-items:center;background:var(--blue);color:white;border-radius:15px;font-size:25px;box-shadow:0 6px 0 #2d50bb}.pill{background:#fff;border:1px solid var(--line);padding:9px 13px;border-radius:999px;font-size:13px;font-weight:800}.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:stretch}.panel{background:#ffffffed;border:1px solid #fff;border-radius:26px;padding:26px;box-shadow:var(--shadow)}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:1.6px;font-weight:900;color:var(--blue)}h1{font-size:clamp(32px,5vw,54px);line-height:1.02;margin:12px 0;letter-spacing:-2px}h2{margin:0 0 10px;font-size:25px;letter-spacing:-.7px}h3{margin:0 0 8px}.lead{color:var(--muted);font-size:16px;line-height:1.65;max-width:620px}.hero-art{border-radius:24px;min-height:250px;background:linear-gradient(150deg,#d9e8ff,#e9ddff 55%,#fff0bf);display:grid;place-items:center;position:relative;overflow:hidden}.castle{font-size:90px;filter:drop-shadow(0 8px 0 #283e7715)}.float{position:absolute;background:white;padding:12px 15px;border-radius:15px;box-shadow:var(--shadow);font-weight:950}.f1{top:22px;left:18px;transform:rotate(-7deg)}.f2{right:16px;top:75px;transform:rotate(7deg)}.f3{bottom:23px;left:25%;transform:rotate(-3deg)}.primary{background:var(--blue);color:#fff;padding:14px 20px;box-shadow:0 5px 0 #2c50bd}.secondary{background:#edf1ff;color:#344a91;padding:12px 16px}.yellow{background:var(--yellow);color:#604600;padding:12px 16px}.section{margin-top:22px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:12px}.muted{color:var(--muted);font-size:14px;line-height:1.6}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.level{padding:18px;background:#fff;border:1px solid var(--line);border-radius:20px;text-align:left;box-shadow:0 6px 18px #25376b08}.level .emoji{font-size:28px}.level strong{display:block;margin:8px 0 4px}.level small{color:var(--muted);line-height:1.5}.level.active{border:2px solid var(--blue);background:#f6f8ff}.game{display:none}.game.show{display:block}.gamebar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.progress{height:9px;background:#edf0fa;border-radius:99px;overflow:hidden;margin:12px 0 22px}.progress span{display:block;height:100%;background:linear-gradient(90deg,#4778f5,#7b63ee);width:0;transition:width .3s}.question{font-size:clamp(22px,3vw,30px);font-weight:950;letter-spacing:-.8px;margin:14px 0}.board{display:flex;flex-wrap:wrap;gap:9px;align-items:center;padding:17px;background:#f8faff;border:2px dashed #cbd6f3;border-radius:18px;min-height:92px}.tile{min-width:58px;height:58px;padding:0 10px;border-radius:13px;display:grid;place-items:center;font-size:22px;font-weight:950;border:2px solid #b8ccff;background:var(--blue2);color:#244caa;box-shadow:0 4px 0 #c2d3fa}.tile.unit{background:#fff0bd;border-color:#f2cf65;color:#795400;box-shadow:0 4px 0 #f3df9e}.tile.neg{background:#ffdce6;border-color:#f5a6bd;color:#a32d54;box-shadow:0 4px 0 #f7c2d0}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.option{background:#fff;border:2px solid var(--line);padding:15px;border-radius:15px;text-align:left;font-weight:850;color:var(--ink)}.option:hover{border-color:#a7baff}.option.correct{border-color:#35b985;background:#edfff7}.option.wrong{border-color:#f0788c;background:#fff1f4}.feedback{display:none;margin-top:14px;padding:15px 17px;border-radius:16px;line-height:1.6}.feedback.show{display:block}.feedback.good{background:#e8fff4;border:1px solid #b8efd7}.feedback.try{background:#fff6dc;border:1px solid #ffe19a}.answerrow{display:flex;gap:10px;margin-top:14px}.answerrow input{flex:1;min-width:0;border:2px solid var(--line);border-radius:14px;padding:13px}.small{font-size:12px;color:var(--muted)}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.tip{background:#fff7d9;border:1px solid #ffe6a2;padding:14px;border-radius:16px;line-height:1.6}.footer{text-align:center;padding:25px 10px;color:var(--muted);font-size:12px}.hide{display:none!important}
+@media(max-width:760px){.wrap{padding:14px}.hero{grid-template-columns:1fr}.hero-art{min-height:190px}.levels{grid-template-columns:1fr}.two{grid-template-columns:1fr}.panel{padding:19px}.options{grid-template-columns:1fr}.top{align-items:flex-start}.section-head{align-items:flex-start;flex-direction:column}.castle{font-size:70px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">x²</div><div>Jelajah <span style="color:var(--blue)">Aljabar</span><div class="small">Belajar sambil bertualang</div></div></div>
+    <div style="display:flex;gap:8px;align-items:center"><span class="pill">⭐ Skor: <b id="score">0</b></span><span class="pill">🏅 <b id="badge">Penjelajah</b></span></div>
+  </header>
+  <section id="home">
+    <div class="hero">
+      <div class="panel">
+        <div class="eyebrow">Misi matematika • Kelas VII SMP</div>
+        <h1>Petualangan<br><span style="color:var(--blue)">Dunia Aljabar</span></h1>
+        <p class="lead">Buka rahasia huruf dan angka! Amati Papan Arsir, kelompokkan kartu, jawab tantangan, dan jelaskan alasanmu. Di sini, mencoba dan memperbaiki jawaban adalah bagian dari petualangan.</p>
+        <button class="primary" onclick="showGame('intro')">🚀 Mulai petualangan</button>
+        <button class="secondary" onclick="document.getElementById('levels').scrollIntoView({behavior:'smooth'})">Pilih misi</button>
+      </div>
+      <div class="hero-art" aria-label="Ilustrasi petualangan aljabar"><div class="castle">🏰</div><div class="float f1">x + x = ?</div><div class="float f2">⭐ + ⭐</div><div class="float f3">Temukan polanya!</div></div>
+    </div>
+    <section class="section" id="levels">
+      <div class="section-head"><div><div class="eyebrow">Pilih level</div><h2>Mulai dari rasa ingin tahu</h2></div><span class="muted">Bisa dimainkan bersama guru atau kelompok.</span></div>
+      <div class="levels">
+        <button class="level active" onclick="showGame('intro')"><span class="emoji">🔎</span><strong>Level 1 · Detektif Aljabar</strong><small>Kenali variabel, koefisien, dan konstanta melalui kartu.</small></button>
+        <button class="level" onclick="showGame('add')"><span class="emoji">🧩</span><strong>Level 2 · Gabungkan Kartu</strong><small>Temukan cara menjumlahkan suku sejenis.</small></button>
+        <button class="level" onclick="showGame('sub')"><span class="emoji">🗝️</span><strong>Level 3 · Ambil dengan Tepat</strong><small>Latihan pengurangan bentuk aljabar.</small></button>
+      </div>
+    </section>
+    <section class="section two">
+      <div class="panel"><h3>🎯 Cara bermain</h3><p class="muted">1. Amati Papan Arsir.<br>2. Pilih atau tulis jawaban.<br>3. Baca umpan balik dan coba lagi.<br>4. Jelaskan alasanmu kepada teman atau guru.</p></div>
+      <div class="tip"><b>💡 Tantangan guru</b><br>Jangan langsung memberi tahu jawabannya. Tanyakan: “Apa yang kamu amati?”, “Kartu mana yang sejenis?”, dan “Bagaimana kamu tahu?”</div>
+    </section>
+  </section>
+
+  <section id="game" class="game section">
+    <div class="gamebar"><button class="secondary" onclick="goHome()">← Beranda</button><span class="pill" id="levelLabel">Level 1</span><span class="pill">Soal <b id="qnum">1</b>/<b id="qtotal">3</b></span></div>
+    <div class="panel">
+      <div class="eyebrow" id="eyebrow">Misi 1</div><h2 id="gameTitle">Detektif Aljabar</h2>
+      <div class="progress"><span id="progress"></span></div>
+      <div id="prompt" class="muted"></div>
+      <div id="board" class="board" aria-label="Papan arsir"></div>
+      <div id="question" class="question"></div>
+      <div id="options" class="options"></div>
+      <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+      <div id="reasonArea" class="hide" style="margin-top:16px">
+        <label for="reason" style="font-weight:850;display:block;margin-bottom:8px">🗣️ Jelaskan alasanmu</label>
+        <div class="muted" id="reasonPrompt">Mengapa kamu memilih jawaban itu?</div>
+        <div class="answerrow"><input id="reason" placeholder="Menurut saya, karena..." /><button class="primary" onclick="submitReason()">Kirim alasan</button></div>
+        <div class="small" style="margin-top:7px">Guru dapat meminta siswa membacakan alasannya dan menanggapi jawaban teman.</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap"><button id="hintBtn" class="yellow" onclick="hint()">💡 Petunjuk</button><button id="nextBtn" class="primary hide" onclick="nextQuestion()">Lanjut →</button></div>
+    </div>
+  </section>
+  <section id="finish" class="section hide">
+    <div class="panel" style="text-align:center"><div style="font-size:58px">🏆</div><div class="eyebrow">Misi selesai</div><h2>Hebat, Penjelajah Aljabar!</h2><p class="lead" style="margin:10px auto">Kamu sudah menyelesaikan misi ini. Ingat, matematikawan yang baik bukan hanya menghitung, tetapi juga menjelaskan alasannya.</p><h2>Skor: <span id="finalScore">0</span></h2><button class="primary" onclick="showGame('intro')">🔁 Main lagi</button> <button class="secondary" onclick="goHome()">Kembali ke beranda</button></div>
+  </section>
+  <div class="footer">Jelajah Aljabar • Media belajar interaktif untuk SMP • Dibuat untuk eksplorasi dan diskusi kelas</div>
+</div>
+<script>
+const sets={
+ intro:{label:'Level 1 · Detektif Aljabar',title:'Apa yang diceritakan kartu?',items:[
+ {prompt:'Amati Papan Arsir. Setiap kartu biru bernilai x yang sama; kartu kuning bernilai 1.',tiles:['x','x','x','1','1'],q:'Apa yang paling tepat menggambarkan huruf x?',opts:['Bilangan yang nilainya belum ditentukan','Jumlah semua kartu','Tanda untuk mengurangi','Angka yang selalu bernilai 1'],correct:0,why:'Huruf x mewakili suatu nilai yang belum diketahui atau dapat berubah. Apa contoh nilai yang mungkin untuk x?',hint:'Bayangkan x sebagai kotak misteri yang menyimpan suatu bilangan.'},
+ {prompt:'Sekarang lihat bentuk 4x + 3.',tiles:['x','x','x','x','1','1','1'],q:'Pada bentuk 4x + 3, angka 4 menunjukkan apa?',opts:['Nilai x pasti 4','Banyaknya x yang dijumlahkan','Jumlah konstanta','Banyaknya semua kartu'],correct:1,why:'Angka 4 menunjukkan ada empat suku x. Angka yang mengalikan variabel disebut koefisien.',hint:'Bayangkan ada empat kartu x yang sama.'},
+ {prompt:'Lihat kembali bentuk 4x + 3. Kartu kuning mewakili satuan.',tiles:['x','x','x','x','1','1','1'],q:'Angka 3 pada bentuk 4x + 3 berperan sebagai apa?',opts:['Variabel','Koefisien x','Konstanta','Suku x'],correct:2,why:'Angka 3 berdiri sendiri dan tidak mengandung variabel. Itulah konstanta.',hint:'Cari angka yang tidak menempel pada huruf.'}]},
+ add:{label:'Level 2 · Gabungkan Kartu',title:'Gabungkan kartu sejenis',items:[
+ {prompt:'Papan A memiliki 2 kartu x. Papan B memiliki 3 kartu x. Gabungkan semua kartu.',tiles:['x','x','+','x','x','x'],q:'Berapa banyak kartu x setelah digabungkan?',opts:['4 kartu x','5 kartu x','6 kartu x','5x + x'],correct:1,why:'Kartu x sejenis dapat digabungkan dengan menghitung jumlah kartunya. Bagaimana menuliskan hasilnya secara singkat?',hint:'Hitung semua kartu biru bertanda x, jangan hitung tanda tambah.'},
+ {prompt:'Gabungkan kelompok berikut: 2x + 3 dan x + 2.',tiles:['x','x','1','1','1','+','x','1','1'],q:'Bentuk mana yang mengelompokkan suku sejenis dengan benar?',opts:['3x + 5','3x + 3','2x + 2','5x'],correct:0,why:'Gabungkan 2x dengan x, lalu gabungkan 3 dengan 2. Variabel dan konstanta dihitung terpisah.',hint:'Ada berapa kartu x? Ada berapa kartu angka 1?'},
+ {prompt:'Ingat: hanya suku sejenis yang bisa digabungkan.',tiles:['x','x','1','1','1','+','x','x','1'],q:'Bentuk sederhana dari 2x + 3 + 2x + 1 adalah ...',opts:['4x + 4','4x + 3','5x + 1','6x'],correct:0,why:'Kelompokkan semua suku x, kemudian kelompokkan konstanta. Jelaskan mengapa x tidak dijumlahkan dengan 4.',hint:'Jumlahkan koefisien x dan jumlahkan konstanta secara terpisah.'}]},
+ sub:{label:'Level 3 · Ambil dengan Tepat',title:'Kurangi tanpa tertukar',items:[
+ {prompt:'Ada 4 kartu x dan 3 kartu satuan. Ambil 2 kartu x dan 1 kartu satuan.',tiles:['x','x','x','x','1','1','1'],q:'Setelah mengambil kartu sesuai instruksi, berapa kartu x yang tersisa?',opts:['1 kartu x','2 kartu x','3 kartu x','4 kartu x'],correct:1,why:'Empat kartu x dikurangi dua kartu x menyisakan dua kartu x. Berapa kartu satuan yang tersisa?',hint:'Pisahkan dulu kartu x dan kartu satuan, lalu ambil sesuai instruksi.'},
+ {prompt:'Sederhanakan 5x + 4 − 2x.',tiles:['x','x','x','x','x','1','1','1','1','−','x','x'],q:'Bentuk sederhana yang tepat adalah ...',opts:['3x + 4','7x + 4','3x + 2','5x + 2'],correct:0,why:'Kurangi koefisien x: 5 dikurangi 2. Konstanta 4 tetap karena tidak ada konstanta yang dikurangkan.',hint:'Tanda minus hanya diterapkan pada 2x, bukan pada konstanta 4.'},
+ {prompt:'Perhatikan tanda kurung: 6x + 3 − (2x + 1). Tanda minus berlaku untuk seluruh kelompok di dalam kurung.',tiles:['6x + 3','−','(','2x + 1',')'],q:'Langkah mana yang paling tepat sebelum menyederhanakan?',opts:['Menjadi 6x + 3 − 2x − 1','Menjadi 6x + 3 − 2x + 1','Menjadi 6x − 2x + 3 + 1','Menghapus tanda kurung tanpa mengubah tanda'],correct:0,why:'Tanda minus di depan kurung mengubah tanda setiap suku di dalam kurung. Sekarang kelompokkan suku x dan konstanta.',hint:'Bayangkan kamu mengambil seluruh kelompok: 2 kartu x dan 1 kartu satuan.'}]}
+};
+let current='intro',index=0,score=0,answered=false,hinted=false,earned=new Set();
+function showGame(key){current=key;index=0;answered=false;hinted=false;document.getElementById('home').classList.add('hide');document.getElementById('finish').classList.add('hide');document.getElementById('game').classList.add('show');render();window.scrollTo({top:0,behavior:'smooth'});}
+function goHome(){document.getElementById('home').classList.remove('hide');document.getElementById('game').classList.remove('show');document.getElementById('finish').classList.add('hide');window.scrollTo({top:0,behavior:'smooth'});}
+function render(){const s=sets[current],it=s.items[index];answered=false;hinted=false;document.getElementById('levelLabel').textContent=s.label;document.getElementById('eyebrow').textContent='Misi '+(index+1);document.getElementById('gameTitle').textContent=s.title;document.getElementById('qnum').textContent=index+1;document.getElementById('qtotal').textContent=s.items.length;document.getElementById('progress').style.width=(index/s.items.length*100)+'%';document.getElementById('prompt').textContent=it.prompt;
+const board=document.getElementById('board');board.innerHTML='';it.tiles.forEach(t=>{if(t==='+ '||t==='+'||t==='−'||t==='('||t===')'){let el=document.createElement('span');el.style.cssText='font-size:24px;font-weight:950;color:#7b86a5;padding:0 3px';el.textContent=t;board.appendChild(el)}else{let el=document.createElement('div');el.className='tile'+(t==='1'?' unit':'')+(t==='-x'||t==='-1'?' neg':'');el.textContent=t;board.appendChild(el)}});
+document.getElementById('question').textContent=it.q;const opts=document.getElementById('options');opts.innerHTML='';it.opts.forEach((o,i)=>{let b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+o;b.onclick=()=>choose(i,b);opts.appendChild(b)});
+const fb=document.getElementById('feedback');fb.className='feedback';fb.textContent='';document.getElementById('reasonArea').classList.add('hide');document.getElementById('reason').value='';document.getElementById('nextBtn').classList.add('hide');document.getElementById('hintBtn').classList.remove('hide');document.getElementById('hintBtn').disabled=false;document.getElementById('progress').style.width=(index/s.items.length*100)+'%';updateScore();}
+function choose(i,btn){if(answered)return;answered=true;const it=sets[current].items[index],buttons=[...document.querySelectorAll('.option')],correct=i===it.correct;buttons.forEach((b,j)=>{b.disabled=true;if(j===it.correct)b.classList.add('correct');if(j===i&&!correct)b.classList.add('wrong')});const fb=document.getElementById('feedback');fb.className='feedback show '+(correct?'good':'try');fb.innerHTML=correct?'🌟 <b>Tepat!</b> '+it.why:'🧭 <b>Ayo pikirkan lagi.</b> '+(hinted?'Gunakan petunjuk dan coba jelaskan bagian yang masih membingungkan.':'Perhatikan kembali kartu dan pertanyaannya. Kamu boleh menggunakan petunjuk, lalu jelaskan alasanmu.');
+if(correct&&!hinted&&!earned.has(current+'-'+index)){score+=10;earned.add(current+'-'+index)}document.getElementById('reasonArea').classList.remove('hide');document.getElementById('reasonPrompt').textContent=correct?'Jelaskan mengapa jawabanmu masuk akal.':'Apa yang akan kamu periksa kembali pada Papan Arsir?';document.getElementById('nextBtn').classList.remove('hide');document.getElementById('hintBtn').classList.add('hide');updateScore();}
+function hint(){hinted=true;const it=sets[current].items[index],fb=document.getElementById('feedback');fb.className='feedback show try';fb.innerHTML='💡 <b>Petunjuk:</b> '+it.hint;document.getElementById('hintBtn').disabled=true;}
+function submitReason(){const r=document.getElementById('reason').value.trim(),fb=document.getElementById('feedback');if(!r){fb.className='feedback show try';fb.textContent='Coba tuliskan satu alasan singkat terlebih dahulu. Tidak harus sempurna!';return;}fb.className='feedback show good';fb.innerHTML='🗣️ <b>Terima kasih sudah menjelaskan!</b> Diskusikan alasanmu dengan teman atau guru. Apakah mereka punya cara berpikir yang berbeda?';}
+function nextQuestion(){const s=sets[current];if(index<s.items.length-1){index++;render();}else{document.getElementById('game').classList.remove('show');document.getElementById('finish').classList.remove('hide');document.getElementById('finalScore').textContent=score;document.getElementById('progress').style.width='100%';window.scrollTo({top:0,behavior:'smooth'});}updateScore();}
+function updateScore(){document.getElementById('score').textContent=score;document.getElementById('badge').textContent=score>=70?'Ahli Aljabar':score>=30?'Pencari Pola':'Penjelajah';}
+</script>
+</body></html>
